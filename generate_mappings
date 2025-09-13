@@ -1,0 +1,16 @@
+import json
+import pandas as pd
+import os
+
+df = pd.read_csv("../dataset/hand_landmarks.csv")
+labels = df['label'].unique()
+
+class_mapping = {str(i): label.strip() for i, label in enumerate(labels)}
+
+os.makedirs("../model", exist_ok=True)
+with open("../model/class_mapping.json", "w") as f:
+    json.dump(class_mapping, f, indent=4)
+
+print("✅ Generated class_mapping.json:")
+for idx, label in class_mapping.items():
+    print(f"  {idx} → {label}")
